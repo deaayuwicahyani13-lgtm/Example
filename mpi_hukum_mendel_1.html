@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI IPA Kelas IX - Hukum Mendel I (Pewarisan Sifat)</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #fbc02d;
+      --accent-dark: #f57f17;
+      --bg: #f1f8e9;
+      --card: #ffffff;
+      --text: #1c2833;
+      --muted: #566573;
+      --border: #c8e6c9;
+      --dom: #2e7d32;
+      --rec: #d84315;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 1.4rem 2rem; box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    header p { margin: 0.2rem 0 0; font-size: 0.92rem; opacity: 0.9; }
+    .badge {
+      background: var(--accent); color: #1c2833; font-weight: 700;
+      padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem;
+    }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.8rem 2rem;
+      background: #fff; border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 10;
+    }
+    .tab-btn {
+      border: 2px solid var(--border); background: #f9fbe7; color: var(--primary);
+      padding: 0.55rem 1.1rem; border-radius: 10px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; font-size: 0.95rem;
+    }
+    .tab-btn:hover { background: #e8f5e9; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1.2rem 3rem; }
+    .section { display: none; animation: fadeIn 0.3s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.5rem; margin-bottom: 1.3rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h2 { color: var(--primary); margin-top: 0; font-size: 1.3rem; border-left: 5px solid var(--accent); padding-left: 0.7rem; }
+    h3 { color: var(--primary-light); margin-top: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+    .pea-box {
+      border: 2px dashed var(--border); border-radius: 12px; padding: 1.2rem; text-align: center; background: #fafdf9;
+    }
+    .prompt-card {
+      background: #fffde7; border-left: 5px solid var(--accent-dark); padding: 1rem 1.2rem;
+      border-radius: 8px; margin-bottom: 0.8rem; cursor: pointer;
+    }
+    .prompt-ans { display: none; margin-top: 0.6rem; color: #2e4053; font-size: 0.95rem; border-top: 1px solid #f9e79f; padding-top: 0.5rem; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn-outline {
+      background: #fff; color: var(--primary); border: 2px solid var(--primary);
+      padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .btn-outline:hover { background: #e8f5e9; }
+    .allele-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 50%; font-weight: 800; font-size: 1.2rem; margin: 0.25rem;
+    }
+    .dom-pill { background: #c8e6c9; color: var(--dom); border: 2px solid var(--dom); }
+    .rec-pill { background: #ffccbc; color: var(--rec); border: 2px solid var(--rec); }
+    table.punnett { width: 100%; max-width: 460px; margin: 1rem auto; border-collapse: collapse; text-align: center; }
+    table.punnett th, table.punnett td {
+      border: 2px solid var(--primary); padding: 0.9rem; font-size: 1.05rem;
+    }
+    table.punnett th { background: #e8f5e9; color: var(--primary); }
+    .cell-select {
+      padding: 0.4rem; font-size: 1rem; font-weight: 700; border-radius: 6px; border: 1px solid #aaa;
+    }
+    .quiz-item { border-bottom: 1px solid var(--border); padding: 1rem 0; }
+    .quiz-item:last-child { border-bottom: none; }
+    .opt-label { display: block; padding: 0.45rem 0.7rem; margin: 0.3rem 0; border-radius: 8px; cursor: pointer; border: 1px solid #e0e0e0; }
+    .opt-label:hover { background: #f1f8e9; }
+    .feedback { margin-top: 0.5rem; font-weight: 600; font-size: 0.92rem; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 0.6rem; border: 1px solid #bdbdbd; border-radius: 8px; font-size: 0.95rem; margin-top: 0.3rem;
+    }
+    .ratio-box {
+      background: #e8f5e9; border-radius: 10px; padding: 1rem; margin-top: 1rem; border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🌱 Lab Genetika Mendel: Hukum Mendel I (Pewarisan Sifat)</h1>
+    <p>IPA Kelas IX SMP/MTs (Fase D) • Model Discovery Learning (2 × 40 Menit)</p>
+  </div>
+  <span class="badge">Alokasi: 2 × 40 Menit</span>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('tab1', this)">1. Rangsangan & Pemantik</button>
+  <button class="tab-btn" onclick="showTab('tab2', this)">2. Konsep Dasar Genetika</button>
+  <button class="tab-btn" onclick="showTab('tab3', this)">3. Lab Persilangan Monohibrid</button>
+  <button class="tab-btn" onclick="showTab('tab4', this)">4. LKPD Digital & Kuis</button>
+</nav>
+
+<main>
+  <!-- TAB 1: STIMULATION & PROBLEM STATEMENT -->
+  <section id="tab1" class="section active">
+    <div class="card">
+      <h2>Tahap 1 & 2: Stimulation (Rangsangan) & Problem Statement</h2>
+      <p>Amati variasi bentuk biji tanaman kacang ercis (<em>Pisum sativum</em>) yang diteliti oleh Gregor Mendel berikut ini:</p>
+      <div class="grid-2">
+        <div class="pea-box">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="38" fill="#66bb6a" stroke="#2e7d32" stroke-width="4"/>
+            <ellipse cx="38" cy="36" rx="10" ry="6" fill="#a5d6a7" transform="rotate(-25 38 36)"/>
+          </svg>
+          <h3>Biji Kacang Ercis Bulat (Dominan: B)</h3>
+          <p>Permukaan halus, penuh, dan bulat sempurna. Muncul jika memiliki minimal satu alel dominan (<strong>BB</strong> atau <strong>Bb</strong>).</p>
+        </div>
+        <div class="pea-box">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <path d="M50 14 C65 12, 82 24, 85 40 C88 55, 80 75, 65 83 C50 90, 32 85, 20 72 C10 60, 14 38, 25 25 C34 16, 42 15, 50 14 Z" fill="#cddc39" stroke="#827717" stroke-width="4"/>
+            <path d="M32 35 Q45 48 35 65 M55 30 Q48 52 62 70 M66 42 Q58 55 70 60" fill="none" stroke="#827717" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>Biji Kacang Ercis Keriput (Resesif: b)</h3>
+          <p>Permukaan berkerut/tidak rata. Hanya muncul apabila kedua alelnya resesif (<strong>bb</strong>).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pertanyaan Pemantik Diskusi Kelas (Klik untuk Pembahasan)</h2>
+      <div class="prompt-card" onclick="togglePrompt('p1')">
+        <strong>1. Mengapa keturunan memiliki beberapa sifat yang mirip dengan induknya?</strong>
+        <div id="p1" class="prompt-ans">
+          Karena induk mewariskan materi genetik (gen/alel) melalui sel kelamin (gamet) saat terjadi pembuahan. Setiap sifat dikendalikan oleh sepasang faktor keturunan (alel).
+        </div>
+      </div>
+      <div class="prompt-card" onclick="togglePrompt('p2')">
+        <strong>2. Jika kacang ercis berbiji bulat murni (BB) disilangkan dengan berbiji keriput (bb), mengapa keturunan pertamanya (F1) semua berbiji bulat, lalu sifat keriput muncul lagi di F2?</strong>
+        <div id="p2" class="prompt-ans">
+          Pada F1 (genotipe <strong>Bb</strong>), sifat bulat (<strong>B</strong>) menutupi sifat keriput (<strong>b</strong>). Namun saat F1 membentuk gamet, pasangan alel <strong>B</strong> dan <strong>b</strong> berpisah secara bebas (Hukum Mendel I), sehingga alel <strong>b</strong> dapat bertemu kembali dengan <strong>b</strong> pada keturunan F2 membentuk <strong>bb</strong> (keriput).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DATA COLLECTION -->
+  <section id="tab2" class="section">
+    <div class="card">
+      <h2>Tahap 3: Data Collection — Konsep Utama Hukum Mendel I</h2>
+      <div class="grid-2">
+        <div class="card" style="background:#f9fbe7; margin:0;">
+          <h3>📜 Bunyi Hukum Mendel I (Hukum Segregasi)</h3>
+          <p>Pada waktu pembentukan sel kelamin (<strong>gamet</strong>), pasangan alel akan <strong>berpisah (bersegregasi) secara bebas</strong> sehingga setiap gamet hanya menerima <strong>satu alel</strong> dari pasangan tersebut.</p>
+          <p>Contoh: Induk bergenotipe <strong>Bb</strong> akan menghasilkan dua macam gamet, yaitu <strong>B</strong> dan <strong>b</strong>.</p>
+        </div>
+        <div class="card" style="background:#e8f5e9; margin:0;">
+          <h3>🧬 Dominan vs Resesif</h3>
+          <ul>
+            <li><strong>Sifat Dominan (B):</strong> Sifat yang menutupi sifat pasangannya dan selalu tampak pada fenotipe (contoh: biji bulat).</li>
+            <li><strong>Sifat Resesif (b):</strong> Sifat yang tertutupi oleh sifat dominan dan hanya tampak jika dalam keadaan homozigot resesif <strong>bb</strong> (contoh: biji keriput).</li>
+          </ul>
+        </div>
+        <div class="card" style="background:#fffde7; margin:0;">
+          <h3>🔍 Genotipe vs Fenotipe</h3>
+          <ul>
+            <li><strong>Genotipe:</strong> Susunan gen penyusun sifat yang tidak tampak langsung, disimbolkan dengan pasangan huruf (contoh: <strong>BB</strong>, <strong>Bb</strong>, <strong>bb</strong>).</li>
+            <li><strong>Fenotipe:</strong> Sifat fisik yang tampak dan dapat diamati indera (contoh: biji bulat, biji keriput).</li>
+          </ul>
+        </div>
+        <div class="card" style="background:#f3e5f5; margin:0;">
+          <h3>📌 Istilah Penting Persilangan</h3>
+          <ul>
+            <li><strong>Parental (P):</strong> Induk yang disilangkan.</li>
+            <li><strong>Gamet (G):</strong> Sel kelamin hasil pemisahan pasangan alel.</li>
+            <li><strong>Filial (F):</strong> Keturunan (F1 = keturunan pertama, F2 = keturunan kedua).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DATA PROCESSING -->
+  <section id="tab3" class="section">
+    <div class="card">
+      <h2>Tahap 4: Data Processing — Laboratorium Simulasi Persilangan Monohibrid</h2>
+      <p>Pilih genotipe induk jantan dan betina atau gunakan tombol preset RPP untuk mengamati pemisahan gamet (Hukum Segregasi) dan hasil persilangan pada Kotak Punnett:</p>
+
+      <div style="margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button class="btn" onclick="setPreset('Bb','Bb')">Preset Utama RPP: F1 × F1 (Bb × Bb)</button>
+        <button class="btn-outline" onclick="setPreset('BB','bb')">Preset P1: Galur Murni (BB × bb)</button>
+        <button class="btn-outline" onclick="setPreset('Bb','bb')">Pengayaan: Test Cross (Bb × bb)</button>
+        <button class="btn-outline" onclick="setPreset('BB','Bb')">Pengayaan: (BB × Bb)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label><strong>Induk 1 (P1):</strong></label>
+          <select id="p1Select" onchange="updateLab()">
+            <option value="BB">BB (Homozigot Dominan - Bulat)</option>
+            <option value="Bb" selected>Bb (Heterozigot - Bulat)</option>
+            <option value="bb">bb (Homozigot Resesif - Keriput)</option>
+          </select>
+        </div>
+        <div>
+          <label><strong>Induk 2 (P2):</strong></label>
+          <select id="p2Select" onchange="updateLab()">
+            <option value="BB">BB (Homozigot Dominan - Bulat)</option>
+            <option value="Bb" selected>Bb (Heterozigot - Bulat)</option>
+            <option value="bb">bb (Homozigot Resesif - Keriput)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="background:#fafdf9; margin-top:1rem;">
+        <h3>Langkah 1: Pemisahan Pasangan Alel Menjadi Gamet (Hukum Mendel I)</h3>
+        <div class="grid-2" style="text-align:center;">
+          <div>
+            <strong>Gamet Induk 1 (<span id="lblP1">Bb</span>):</strong>
+            <div id="gametes1"></div>
+          </div>
+          <div>
+            <strong>Gamet Induk 2 (<span id="lblP2">Bb</span>):</strong>
+            <div id="gametes2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h3 style="margin:0;">Langkah 2: Diagram Kotak Punnett Interaktif</h3>
+          <div>
+            <button class="btn-outline" onclick="enableStudentMode()">Mode Latihan Siswa</button>
+            <button class="btn" onclick="autoFillPunnett()">Isi Otomatis & Hitung Rasio</button>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted);">Gunakan <em>Mode Latihan Siswa</em> jika ingin siswa mengisi kombinasi genotipe kotak Punnett sendiri, atau klik <em>Isi Otomatis</em> untuk melihat hasilnya.</p>
+        <div id="punnettContainer"></div>
+        <div id="ratioOutput" class="ratio-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: VERIFICATION, GENERALIZATION & QUIZ -->
+  <section id="tab4" class="section">
+    <div class="card">
+      <h2>Tahap 5 & 6: LKPD Digital & Kesimpulan Kelompok (Verification & Generalization)</h2>
+      <div class="grid-2">
+        <div>
+          <label><strong>Nama Anggota Kelompok:</strong></label>
+          <input type="text" id="groupName" placeholder="Contoh: Kelompok 1 (Andi, Budi, Citra, Dina)" />
+        </div>
+        <div>
+          <label><strong>Kelas:</strong></label>
+          <input type="text" id="groupClass" placeholder="Contoh: IX-A" />
+        </div>
+      </div>
+      <div style="margin-top:0.8rem;">
+        <label><strong>1. Pada persilangan P1 (BB × bb), manakah sifat dominan dan sifat resesif?</strong></label>
+        <input type="text" id="lkpd1" placeholder="Tuliskan sifat dominan dan sifat resesif..." />
+      </div>
+      <div style="margin-top:0.8rem;">
+        <label><strong>2. Jika F1 (Bb) disilangkan sesamanya (Bb × Bb), tuliskan perbandingan genotipe dan fenotipe keturunannya:</strong></label>
+        <input type="text" id="lkpd2" placeholder="Genotipe = ... : ... : ... | Fenotipe = ... : ..." />
+      </div>
+      <div style="margin-top:0.8rem;">
+        <label><strong>3. Kesimpulan Hukum Mendel I menurut kelompokmu:</strong></label>
+        <textarea id="lkpd3" rows="3" placeholder="Tuliskan kesimpulan tentang pemisahan pasangan alel saat pembentukan gamet..."></textarea>
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn" onclick="generateSummaryCard()">Tampilkan Kartu Presentasi Kelompok</button>
+      </div>
+      <div id="summaryPreview" class="ratio-box" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Asesmen Sumatif & Pengayaan (Uji Pemahaman)</h2>
+      <div id="quizContainer"></div>
+      <button class="btn" style="margin-top:1rem;" onclick="gradeQuiz()">Periksa Jawaban & Skor</button>
+      <button class="btn-outline" style="margin-top:1rem;" onclick="resetQuiz()">Reset Kuis</button>
+      <div id="quizScore" class="ratio-box" style="display:none;"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function togglePrompt(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function normalizeGenotype(a1, a2) {
+    return [a1, a2].sort((x, y) => {
+      if (x === y) return 0;
+      return x === 'B' ? -1 : 1;
+    }).join('');
+  }
+
+  function getPhenotype(geno) {
+    return geno.includes('B') ? 'Bulat 🟢' : 'Keriput 🟡';
+  }
+
+  function renderAllelePill(a) {
+    const cls = a === 'B' ? 'dom-pill' : 'rec-pill';
+    return `<span class="allele-pill ${cls}">${a}</span>`;
+  }
+
+  let studentMode = false;
+
+  function setPreset(p1, p2) {
+    document.getElementById('p1Select').value = p1;
+    document.getElementById('p2Select').value = p2;
+    studentMode = false;
+    updateLab();
+  }
+
+  function enableStudentMode() {
+    studentMode = true;
+    updateLab();
+  }
+
+  function autoFillPunnett() {
+    studentMode = false;
+    updateLab();
+  }
+
+  function updateLab() {
+    const p1 = document.getElementById('p1Select').value;
+    const p2 = document.getElementById('p2Select').value;
+    document.getElementById('lblP1').textContent = p1;
+    document.getElementById('lblP2').textContent = p2;
+
+    const g1 = [p1[0], p1[1]];
+    const g2 = [p2[0], p2[1]];
+
+    document.getElementById('gametes1').innerHTML = g1.map(renderAllelePill).join('');
+    document.getElementById('gametes2').innerHTML = g2.map(renderAllelePill).join('');
+
+    let html = `<table class="punnett">
+      <tr>
+        <th>Gamet</th>
+        <th>${renderAllelePill(g2[0])}</th>
+        <th>${renderAllelePill(g2[1])}</th>
+      </tr>`;
+
+    const counts = { BB: 0, Bb: 0, bb: 0 };
+    let bulat = 0, keriput = 0;
+
+    for (let i = 0; i < 2; i++) {
+      html += `<tr><th>${renderAllelePill(g1[i])}</th>`;
+      for (let j = 0; j < 2; j++) {
+        const geno = normalizeGenotype(g1[i], g2[j]);
+        counts[geno]++;
+        if (geno.includes('B')) bulat++; else keriput++;
+
+        if (studentMode) {
+          html += `<td>
+            <select class="cell-select" data-expected="${geno}" onchange="checkStudentCells()">
+              <option value="">Pilih...</option>
+              <option value="BB">BB</option>
+              <option value="Bb">Bb</option>
+              <option value="bb">bb</option>
+            </select>
+            <div class="cell-fb" style="font-size:0.8rem; margin-top:4px;"></div>
+          </td>`;
+        } else {
+          html += `<td><strong>${geno}</strong><br><small>${getPhenotype(geno)}</small></td>`;
+        }
+      }
+      html += `</tr>`;
+    }
+    html += `</table>`;
+    document.getElementById('punnettContainer').innerHTML = html;
+
+    const ratioOut = document.getElementById('ratioOutput');
+    if (studentMode) {
+      ratioOut.innerHTML = `<strong>Mode Latihan Aktif:</strong> Silakan lengkapi seluruh kotak Punnett di atas untuk melihat perbandingan genotipe dan fenotipe.`;
+    } else {
+      const genoParts = [];
+      if (counts.BB > 0) genoParts.push(`${counts.BB} BB`);
+      if (counts.Bb > 0) genoParts.push(`${counts.Bb} Bb`);
+      if (counts.bb > 0) genoParts.push(`${counts.bb} bb`);
+
+      const phenoParts = [];
+      if (bulat > 0) phenoParts.push(`${bulat} Bulat (${(bulat/4)*100}%)`);
+      if (keriput > 0) phenoParts.push(`${keriput} Keriput (${(keriput/4)*100}%)`);
+
+      ratioOut.innerHTML = `
+        <strong>Hasil Analisis Persilangan (${p1} × ${p2}):</strong><br>
+        • <strong>Perbandingan Genotipe:</strong> ${genoParts.join(' : ')}<br>
+        • <strong>Perbandingan Fenotipe:</strong> ${phenoParts.join(' : ')}
+      `;
+    }
+  }
+
+  function checkStudentCells() {
+    const selects = document.querySelectorAll('.cell-select');
+    let allFilled = true;
+    let allCorrect = true;
+    selects.forEach(sel => {
+      const fb = sel.nextElementSibling;
+      if (!sel.value) {
+        allFilled = false;
+        fb.textContent = '';
+      } else if (sel.value === sel.dataset.expected) {
+        fb.textContent = '✅ Tepat (' + getPhenotype(sel.value) + ')';
+        fb.style.color = '#2e7d32';
+      } else {
+        allCorrect = false;
+        fb.textContent = '❌ Coba lagi';
+        fb.style.color = '#d84315';
+      }
+    });
+    if (allFilled && allCorrect) {
+      setTimeout(() => {
+        studentMode = false;
+        updateLab();
+      }, 600);
+    }
+  }
+
+  function generateSummaryCard() {
+    const name = document.getElementById('groupName').value || 'Kelompok Siswa';
+    const cls = document.getElementById('groupClass').value || 'IX';
+    const a1 = document.getElementById('lkpd1').value || '(Belum diisi)';
+    const a2 = document.getElementById('lkpd2').value || '(Belum diisi)';
+    const a3 = document.getElementById('lkpd3').value || '(Belum diisi)';
+
+    const box = document.getElementById('summaryPreview');
+    box.style.display = 'block';
+    box.innerHTML = `
+      <h3 style="margin-bottom:0.4rem;">📋 Kartu Presentasi Hasil Diskusi — ${name} (Kelas ${cls})</h3>
+      <p><strong>1. Sifat Dominan & Resesif:</strong> ${a1}</p>
+      <p><strong>2. Hasil Persilangan F1 (Bb × Bb):</strong> ${a2}</p>
+      <p><strong>3. Kesimpulan Hukum Mendel I:</strong> ${a3}</p>
+    `;
+  }
+
+  const quizData = [
+    {
+      q: "1. Apa inti dari Hukum Mendel I (Hukum Segregasi)?",
+      opts: [
+        "Pasangan alel bergabung menjadi satu saat pembentukan gamet",
+        "Pasangan alel berpisah secara bebas saat pembentukan gamet sehingga tiap gamet membawa satu alel",
+        "Sifat resesif selalu mengalahkan sifat dominan pada keturunan pertama",
+        "Genotipe dan fenotipe selalu memiliki jumlah yang sama"
+      ],
+      ans: 1,
+      exp: "Hukum Mendel I menyatakan bahwa pasangan alel akan berpisah (segregasi) saat pembentukan sel kelamin (gamet)."
+    },
+    {
+      q: "2. Tanaman kacang ercis berbiji bulat (B) dominan terhadap berbiji keriput (b). Jika tanaman bergenotipe Bb disilangkan dengan sesamanya (Bb × Bb), bagaimanakah perbandingan genotipenya?",
+      opts: [
+        "3 BB : 1 bb",
+        "1 BB : 2 Bb : 1 bb",
+        "2 BB : 2 bb",
+        "1 BB : 1 Bb : 2 bb"
+      ],
+      ans: 1,
+      exp: "Persilangan Bb × Bb menghasilkan 1 BB (25%), 2 Bb (50%), dan 1 bb (25%)."
+    },
+    {
+      q: "3. Pada persilangan Bb × Bb di atas, berapa persen kemungkinan muncul keturunan yang berfenotipe biji bulat?",
+      opts: [
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      ans: 2,
+      exp: "Fenotipe biji bulat muncul pada genotipe BB (1) dan Bb (2), sehingga total 3 dari 4 keturunan = 75%."
+    },
+    {
+      q: "4. Manakah pernyataan yang paling tepat membedakan genotipe dan fenotipe?",
+      opts: [
+        "Genotipe adalah sifat fisik yang tampak, sedangkan fenotipe adalah susunan gen",
+        "Genotipe disimbolkan dengan pasangan huruf (seperti Bb), sedangkan fenotipe adalah sifat yang tampak (seperti biji bulat)",
+        "Genotipe hanya dimiliki induk jantan, fenotipe dimiliki induk betina",
+        "Genotipe dipengaruhi lingkungan sepenuhnya, fenotipe tidak"
+      ],
+      ans: 1,
+      exp: "Genotipe merupakan susunan gen (BB, Bb, bb), sedangkan fenotipe adalah sifat yang teramati secara fisik."
+    },
+    {
+      q: "5. [Soal Pengayaan] Jika tanaman kacang ercis berbiji bulat heterozigot (Bb) disilangkan dengan tanaman berbiji keriput (bb), berapakah perbandingan fenotipe keturunannya?",
+      opts: [
+        "3 bulat : 1 keriput",
+        "1 bulat : 1 keriput",
+        "Semua bulat",
+        "Semua keriput"
+      ],
+      ans: 1,
+      exp: "Gamet Bb adalah B dan b, sedangkan gamet bb hanya b. Hasilnya 50% Bb (bulat) dan 50% bb (keriput), sehingga rasionya 1 : 1."
+    }
+  ];
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = quizData.map((item, idx) => `
+      <div class="quiz-item" id="qItem${idx}">
+        <strong>${item.q}</strong>
+        ${item.opts.map((opt, oIdx) => `
+          <label class="opt-label">
+            <input type="radio" name="q${idx}" value="${oIdx}"> ${opt}
+          </label>
+        `).join('')}
+        <div class="feedback" id="qFb${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    quizData.forEach((item, idx) => {
+      const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+      const fb = document.getElementById(`qFb${idx}`);
+      if (!chosen) {
+        fb.textContent = "⚠️ Belum dijawab.";
+        fb.style.color = "#f57f17";
+      } else if (parseInt(chosen.value) === item.ans) {
+        score++;
+        fb.textContent = "✅ Benar! " + item.exp;
+        fb.style.color = "#2e7d32";
+      } else {
+        fb.textContent = "❌ Kurang tepat. " + item.exp;
+        fb.style.color = "#d84315";
+      }
+    });
+    const scoreBox = document.getElementById('quizScore');
+    scoreBox.style.display = 'block';
+    const nilai = Math.round((score / quizData.length) * 100);
+    scoreBox.innerHTML = `<strong>Skor Akhir: ${score} dari ${quizData.length} soal benar (Nilai: ${nilai}/100)</strong>`;
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+    document.getElementById('quizScore').style.display = 'none';
+  }
+
+  updateLab();
+  renderQuiz();
+</script>
+</body>
+</html>
